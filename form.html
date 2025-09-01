@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Tutors Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 400px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      width: 70%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .error {
+      color: red;
+      margin-top: 15px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Find Your Form Tutors</h1>
+    <input type="text" id="classInput" placeholder="Enter class e.g. YEAR 7AK">
+    <br>
+    <button onclick="findTutor()">Search</button>
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const tutors = {
+      "YEAR 7AK": "Mrs. Susan, Mr. Odunlami",
+      "YEAR 7BK": "Mrs. Adebayo, Mr. Sarku",
+      "YEAR 7CE": "Mrs. George, Mr. Abdullah",
+      "YEAR 7DK": "Mrs. Ajibade, Mr. Suleman",
+      "YEAR 7EE": "Ms. Elizabeth, Mr. Solomon",
+      "YEAR 7FC": "Mr. Mordi, Ms. Ajayi",
+      "YEAR 7GE": "Mr. Iluyombo, Ms. Robo",
+      "YEAR 8AK": "Mr. Lamidi, Coach Deborah",
+      "YEAR 8BK": "Mr. Memene, Mr. Azeez",
+      "YEAR 8CE": "Mr. Oguike, Monsieur Jean",
+      "YEAR 8DK": "Mr. Olayinka, Computing Teacher",
+      "YEAR 8EE": "Mrs. Ezeala, Mr. Sagbo",
+      "YEAR 8FC": "Mr. Anare, Art Teacher",
+      "YEAR 8GE": "Mrs. Okpanefe, Mr. David",
+      "YEAR 9AK": "Mr. Shobande, Mrs. Adegoke",
+      "YEAR 9BK": "Mr. Olaniran, Mr. Abraham",
+      "YEAR 9CE": "Mr. Taiwo, Mr. Lawal",
+      "YEAR 9DK": "Mr. Dzambara, Mr. Nnodum",
+      "YEAR 9EE": "Mr. Okeke, Mr. Obafemi",
+      "YEAR 9FC": "Senor Lionel, Mrs. Yemi-Mojeed",
+      "YEAR 9GE": "Mr. Kolawole, Mr. Irabor",
+      "YEAR 10AK": "Mr. Chigayo, Ms. Franca",
+      "YEAR 10BK": "Coach Jide, Science Teacher 2",
+      "YEAR 10CE": "Mr. Adeyemo, Ms. Ogigai",
+      "YEAR 10DK": "Mr. Oladimeji, Coach Afolabi",
+      "YEAR 10EE": "Mr. Amayo, Mr. Enang",
+      "YEAR 10FC": "Mr. Atobadi, Mr. Adjija",
+      "YEAR 11AK": "Mr. Thomas, Ms. Ijeoma",
+      "YEAR 11BK": "Mrs. Asah, Mr. James",
+      "YEAR 11CE": "Mr. Obioha, Drama Teacher",
+      "YEAR 11DK": "Mr. Godward, Science Teacher 1"
+    };
+
+    function findTutor() {
+      const input = document.getElementById("classInput").value.trim().toUpperCase();
+      const resultDiv = document.getElementById("result");
+      const errorDiv = document.getElementById("error");
+
+      if (tutors[input]) {
+        resultDiv.textContent = `Form Tutors: ${tutors[input]}`;
+        errorDiv.textContent = "";
+      } else {
+        resultDiv.textContent = "";
+        errorDiv.textContent = "Class not found. Please check your input.";
+      }
+    }
+  </script>
+</body>
+</html>
